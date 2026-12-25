@@ -8,4 +8,6 @@ import java.util.UUID;
 
 public interface AppNotificationRepository extends JpaRepository<AppNotification, UUID> {
     List<AppNotification> findByUserIdOrderByCreatedAtDesc(UUID userId);
+
+    long countByUserId(UUID userId);
 }

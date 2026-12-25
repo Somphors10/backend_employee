@@ -1,5 +1,6 @@
 package com.kshrd.admsfileservice.employeemanage.service.impl;
 
+import com.kshrd.admsfileservice.employeemanage.config.SampleNotifications;
 import com.kshrd.admsfileservice.employeemanage.exception.InvalidCredentialsException;
 import com.kshrd.admsfileservice.employeemanage.exception.ResourceNotFoundException;
 import com.kshrd.admsfileservice.employeemanage.model.dto.response.NotificationResponse;
@@ -34,9 +35,11 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<NotificationResponse> getMine() {
         AppUser user = requireUser();
+        if (notificationRepository.countByUserId(user.getId()) == 0) {
+            SampleNotifications.forUser(user, Instant.now()).forEach(notificationRepository::save);
+        }
         return notificationRepository.findByUserIdOrderByCreatedAtDesc(user.getId()).stream()
                 .map(NotificationResponse::from)
                 .toList();

@@ -38,6 +38,7 @@ public class DashboardServiceImpl implements DashboardService {
             item("overtime", "Overtime", "/overtime", Permission.OVERTIME_VIEW),
             item("holidays", "Holidays", "/holidays", Permission.HOLIDAYS_VIEW),
             item("announcements", "Announcements", "/announcements", Permission.ANNOUNCEMENTS_VIEW),
+            item("notifications", "Notifications", "/notifications", Permission.NOTIFICATIONS_VIEW),
             item("reports", "Reports", "/reports", Permission.REPORTS_VIEW),
             item("users", "Users", "/users", Permission.USERS_WRITE),
             item("roles", "Roles", "/roles", Permission.ROLES_VIEW),

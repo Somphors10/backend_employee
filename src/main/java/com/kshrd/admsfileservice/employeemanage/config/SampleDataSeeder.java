@@ -1,6 +1,7 @@
 package com.kshrd.admsfileservice.employeemanage.config;
 
 import com.kshrd.admsfileservice.employeemanage.model.entity.Announcement;
+import com.kshrd.admsfileservice.employeemanage.model.entity.AppNotification;
 import com.kshrd.admsfileservice.employeemanage.model.entity.AppSetting;
 import com.kshrd.admsfileservice.employeemanage.model.entity.AppUser;
 import com.kshrd.admsfileservice.employeemanage.model.entity.Attendance;
@@ -23,6 +24,7 @@ import com.kshrd.admsfileservice.employeemanage.model.enums.PayrollStatus;
 import com.kshrd.admsfileservice.employeemanage.model.enums.RequestStatus;
 import com.kshrd.admsfileservice.employeemanage.model.enums.Role;
 import com.kshrd.admsfileservice.employeemanage.repository.AnnouncementRepository;
+import com.kshrd.admsfileservice.employeemanage.repository.AppNotificationRepository;
 import com.kshrd.admsfileservice.employeemanage.repository.AppSettingRepository;
 import com.kshrd.admsfileservice.employeemanage.repository.AppUserRepository;
 import com.kshrd.admsfileservice.employeemanage.repository.AttendanceRepository;
@@ -71,6 +73,7 @@ public class SampleDataSeeder implements ApplicationRunner {
     private final AppUserRepository appUserRepository;
     private final PublicHolidayRepository publicHolidayRepository;
     private final OvertimeRequestRepository overtimeRequestRepository;
+    private final AppNotificationRepository appNotificationRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -90,6 +93,7 @@ public class SampleDataSeeder implements ApplicationRunner {
         seedUsers(employees);
         seedHolidays();
         seedOvertimes(employees);
+        seedNotifications();
     }
 
     private List<Employee> seedEmployees() {
@@ -394,6 +398,21 @@ public class SampleDataSeeder implements ApplicationRunner {
         saveUserIfMissing("hr", "hr123", Role.HR, managerId);
         saveUserIfMissing("manager", "manager123", Role.MANAGER, managerId);
         saveUserIfMissing("employee", "employee123", Role.EMPLOYEE, employeeId);
+    }
+
+    private void seedNotifications() {
+        Instant now = Instant.now();
+        for (String username : List.of("admin", "hr", "manager", "employee")) {
+            AppUser user = appUserRepository.findByUsernameIgnoreCase(username).orElse(null);
+            if (user == null) {
+                continue;
+            }
+            for (AppNotification notification : SampleNotifications.forUser(user, now)) {
+                if (!appNotificationRepository.existsById(notification.getId())) {
+                    appNotificationRepository.save(notification);
+                }
+            }
+        }
     }
 
     private void seedHolidays() {

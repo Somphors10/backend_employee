@@ -14,7 +14,7 @@ import java.util.List;
 
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
-    @Value("${app.cors.origin-patterns:http://localhost:5173,http://127.0.0.1:5173,https://*.vercel.app}")
+    @Value("${app.cors.origin-patterns:http://localhost:*,http://127.0.0.1:*,https://*.vercel.app}")
     private String originPatterns;
 
     private List<String> patterns() {
